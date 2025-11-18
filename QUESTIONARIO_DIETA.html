@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Questionário de Dieta</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap">
+
+
+  <style>
+
+    
+
+    /* placeholder dos selects */
+    select:invalid {
+      color: #9b9b9b;
+    }
+
+    /* placeholder inputs condicionais */
+    .placeholderQual::placeholder {
+      color: #9b9b9b;
+    }
+
+    /* força radios ficarem um embaixo do outro */
+    .radio-block label {
+      display: block !important;
+      margin-top: 6px;
+    }
+
+    /* 🔥 ÚNICA ALTERAÇÃO QUE VOCÊ PEDIU 🔥 */
+    input[type="text"], textarea, select {
+      display: block !important;
+      width: 100% !important;
+    }
+
+    :root {
+      --bg: #ffffff;
+      --fg: #111111;
+      --card-bg: #f7f7f7;
+      --card-border: #e3e3e3;
+      --shadow: rgba(0,0,0,0.1);
+    }
+
+    /* MODO ESCURO AUTOMÁTICO */
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0f0f0f;
+        --fg: #f2f2f2;
+        --card-bg: #1a1a1a;
+        --card-border: #333333;
+        --shadow: rgba(0,0,0,0.5);
+      }
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      padding: 20px;
+      max-width: 600px;
+      margin: auto;
+      background: var(--bg);
+      color: var(--fg);
+    }
+
+    h1, h2 {
+      text-align: center;
+    }
+
+    /* CARD - estilo moderno */
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      padding: 20px;
+      border-radius: 16px;
+      box-shadow: 0px 4px 15px var(--shadow);
+      margin-bottom: 25px;
+      animation: fadeIn 0.4s ease;
+    }
+
+    @keyframes fadeIn {
+      from {opacity:0; transform: translateY(10px);}
+      to {opacity:1; transform: translateY(0);}
+    }
+
+    img {
+      display: block;
+      margin: 15px auto;
+      width: 100%;
+      max-width: 320px;
+      border-radius: 12px;
+    }
+
+    .question {
+      margin-bottom: 20px;
+    }
+
+    textarea, input[type="text"], select {
+      padding: 10px;
+      margin-top: 5px;
+      border-radius: 8px;
+      border: 1px solid var(--card-border);
+      background: var(--bg);
+      color: var(--fg);
+      box-sizing: border-box;
+    }
+
+    .options label {
+      display: block;
+      margin-top: 4px;
+    }
+
+    #result {
+      white-space: pre-wrap;
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      padding: 15px;
+      border-radius: 12px;
+      margin-top: 20px;
+      box-shadow: 0px 4px 15px var(--shadow);
+    }
+
+    button {
+      width: 100%;
+      padding: 14px;
+      font-size: 16px;
+      border-radius: 10px;
+      border: none;
+      cursor: pointer;
+      margin-top: 20px;
+    }
+
+    #btnFinalizar {
+      background: #007bff;
+      color: white;
+    }
+
+    #sendWhats {
+      background: #25D366;
+      color: white;
+      display: none;
+    }
+
+    #imgFinal, #imgFinal2 {
+      display: none;
+    }
+
+    textarea {
+  resize: none !important;
+}
+
+  </style>
+</head>
+
+<body>
+
+  <!-- CARD PRINCIPAL -->
+  <div id="cardPrincipal" class="card">
+
+    <img src="https://media1.tenor.com/m/7KO34Dn7fYsAAAAd/monkey-kiss-george-monkey.gif" alt="Imagem inicial"/>
+
+    <h1>QUESTIONÁRIO PARA MONTAGEM DE DIETA PERSONALIZADA</h1>
+    <p style="text-align:center;">Para montar sua dieta personalizada, preciso que você responda TODAS as perguntas abaixo
+        com calma e sinceridade.    
+        *Com suas respostas, criarei um plano completo, prático e adaptado
+        ao seu estilo de vida.</p>
+
+    <form id="formulario" onsubmit="return false;">
+
+      <!-- NOVAS PERGUNTAS -->
+
+      <div class="question">
+        <label>1. Como você se chama?</label>
+        <input type="text" id="qNome" placeholder="Nome e sobrenome">
+      </div>
+
+      <div class="question">
+        <label>2. Qual sua idade?</label>
+        <input type="text" id="qIdadeNova" placeholder="Apenas números">
+      </div>
+
+      <div class="question">
+        <label>3. Qual seu sexo?</label>
+        <div class="radio-block">
+          <label><input type="radio" name="qSexo" value="Feminino"> Feminino</label>
+          <label><input type="radio" name="qSexo" value="Masculino"> Masculino</label>
+        </div>
+      </div>
+
+      <!-- PERGUNTAS PADRÃO -->
+
+      <div class="question">
+        <label>4. Qual seu objetivo principal?</label>
+        <select id="q1" required>
+          <option value="" disabled selected hidden>Selecione...</option>
+          <option>Perder gordura</option>
+          <option>Ganhar massa</option>
+          <option>Manter peso</option>
+          <option>Recomposição corporal (perder gordura + ganhar massa)</option>
+        </select>
+      </div>
+
+      <div class="question">
+        <label>5. Como você classificaria sua disciplina com dieta?</label>
+        <textarea id="q1extra" placeholder="De 0 a 10"></textarea>
+      </div>
+
+      <div class="question">
+        <label>6. Você treina atualmente?</label>
+
+        <div class="radio-block">
+          <label><input type="radio" name="q3" value="Não"> Não</label>
+          <label><input type="radio" name="q3" value="Sim"> Sim</label>
+        </div>
+
+        <input type="text" id="q3extra" class="placeholderQual"
+               placeholder="Descreva: dias, horários, etc"
+               style="display:none;">
+      </div>
+
+      <div class="question">
+        <label>7. Descreva sua alimentação atual em um dia comum:</label>
+        <textarea id="q4extra" placeholder="O que você costuma comer..."></textarea>
+      </div>
+
+      <div class="question">
+        <label>8. Prefere dieta fixa ou flexível (com mais opções)?</label>
+        <select id="q5" required>
+          <option value="" disabled selected hidden>Selecione...</option>
+          <option>Fixa</option>
+          <option>Flexível</option>
+          <option>Tanto faz</option>
+        </select>
+      </div>
+
+      <div class="question">
+        <label>9. Tem alergias ou restrições alimentares?</label>
+
+        <div class="radio-block">
+          <label><input type="radio" name="q6" value="Não"> Não</label>
+          <label><input type="radio" name="q6" value="Sim"> Sim</label>
+        </div>
+
+        <input type="text" id="q6extra" class="placeholderQual"
+               placeholder="Qual?"
+               style="display:none;">
+      </div>
+
+      <div class="question">
+        <label>10. Problemas de saúde ou usa algum medicamento?</label>
+
+        <div class="radio-block">
+          <label><input type="radio" name="q7" value="Não"> Não</label>
+          <label><input type="radio" name="q7" value="Sim"> Sim</label>
+        </div>
+
+        <input type="text" id="q7extra" class="placeholderQual"
+               placeholder="Qual?"
+               style="display:none;">
+      </div>
+
+      <div class="question">
+        <label>11. Tem alguma dor, lesão ou limitação física?</label>
+
+        <div class="radio-block">
+          <label><input type="radio" name="q8" value="Não"> Não</label>
+          <label><input type="radio" name="q8" value="Sim"> Sim</label>
+        </div>
+
+        <input type="text" id="q8extra" class="placeholderQual"
+               placeholder="Qual?"
+               style="display:none;">
+      </div>
+
+      <div class="question">
+        <label>12. Como é sua rotina de sono?</label>
+        <textarea id="q9extra" placeholder="Horário que dorme/acorda, satisfeito, cansado... etc"></textarea>
+      </div>
+
+      <div class="question">
+        <label>13. Nível da fome:</label>
+        <select id="q10" required>
+          <option value="" disabled selected hidden>Selecione...</option>
+          <option>Fome baixa</option>
+          <option>Fome média</option>
+          <option>Fome alta</option>
+        </select>
+      </div>
+
+      <div class="question">
+        <label>14. Preferência de jantar:</label>
+        <select id="q11" required>
+          <option value="" disabled selected hidden>Selecione...</option>
+          <option>Leve</option>
+          <option>Médio</option>
+          <option>Forte</option>
+        </select>
+      </div>
+
+      <div class="question">
+        <label>15. Consegue pesar alimentos ou prefere medidas simples (colher, copo, porção)?</label>
+        <select id="q12" required>
+          <option value="" disabled selected hidden>Selecione...</option>
+          <option>Pesar alimentos</option>
+          <option>Prefiro medidas simples</option>
+        </select>
+      </div>
+
+      <div class="question">
+        <label>16. Usa suplementos hoje?</label>
+
+        <div class="radio-block">
+          <label><input type="radio" name="q13" value="Não"> Não</label>
+          <label><input type="radio" name="q13" value="Sim"> Sim</label>
+        </div>
+
+        <input type="text" id="q13extra" class="placeholderQual"
+               placeholder="Qual?"
+               style="display:none;">
+      </div>
+
+      <div class="question">
+        <label>17. Peso atual (kg):</label>
+        <input type="text" id="q15">
+      </div>
+
+      <div class="question">
+        <label>18. Altura (cm):</label>
+        <input type="text" id="q16">
+      </div>
+
+      <div class="question">
+        <label>19. Idade:</label>
+        <input type="text" id="q17">
+      </div>
+
+      <div class="question">
+        <label>20. Preencha suas medidas corporais:</label>
+
+        <label>Cintura:</label>
+        <input type="text" id="q18_cintura">
+
+        <label>Quadril:</label>
+        <input type="text" id="q18_quadril">
+
+        <label>Braço:</label>
+        <input type="text" id="q18_braco">
+
+        <label>Coxa:</label>
+        <input type="text" id="q18_coxa">
+
+        <label>Outras (opcional):</label>
+        <input type="text" id="q18_outras">
+      </div>
+
+      <div class="question">
+        <label>21. Nível de atividade fora do treino:</label>
+        <div class="radio-block">
+          <label><input type="radio" name="q19" value="Sedentário"> Sedentário</label>
+          <label><input type="radio" name="q19" value="Anda um pouco"> Anda um pouco</label>
+          <label><input type="radio" name="q19" value="Caminhadas regulares"> Caminhadas regulares</label>
+          <label><input type="radio" name="q19" value="Trabalho ativo"> Trabalho ativo</label>
+          <label><input type="radio" name="q19" value="Muito ativo"> Muito ativo</label>
+        </div>
+      </div>
+
+      <div class="question">
+        <label>22. Algo que NÃO gosta de comer?</label>
+        <textarea id="q20extra" placeholder="Além de mocotó"></textarea>
+      </div>
+
+      <button id="btnFinalizar" type="button">FINALIZAR</button>
+
+    </form>
+  </div>
+
+  <h2 id="modeloTitulo" style="display:none;">Clique no botão no final da página ou copie todo o texto abaixo e envie pelo Whatsapp.</h2>
+  
+
+  <div id="result"></div>
+
+  <div style="width:100%; display:flex; align-items:center; gap:20px; margin-top:20px;">
+    <img id="imgFinal" src="https://i.imgur.com/z9QClD3.png" style="display:none; max-width:180px; margin:auto;">
+    <img id="imgFinal2" src="https://i.imgur.com/FGnanT8.png" style="display:none; max-width:120px; margin-left:auto;">
+  </div>
+
+  <button id="sendWhats">CLIQUE AQUI PARA ENVIAR</button>
+
+<script>
+
+function setupConditional(questionName, extraId) {
+  const radios = document.querySelectorAll(`input[name="${questionName}"]`);
+  const extra = document.getElementById(extraId);
+
+  radios.forEach(r => {
+    r.addEventListener("change", () => {
+      if (r.value === "Sim") {
+        extra.style.display = "block";
+      } else {
+        extra.style.display = "none";
+        extra.value = "";
+      }
+    });
+  });
+}
+
+setupConditional("q3", "q3extra");
+setupConditional("q6", "q6extra");
+setupConditional("q7", "q7extra");
+setupConditional("q8", "q8extra");
+setupConditional("q13", "q13extra");
+
+document.getElementById("btnFinalizar").addEventListener("click", () => {
+  
+  const q = id => document.getElementById(id)?.value || "";
+
+  let respostas = `
+📌 *QUESTIONÁRIO DE DIETA*
+
+Nome: ${q("qNome")}
+Idade: ${q("qIdadeNova")}
+Sexo: ${(document.querySelector('input[name="qSexo"]:checked')||{}).value||""}
+
+1. Objetivo: ${q("q1")}
+2. Disciplina: ${q("q1extra")}
+3. Treina? ${(document.querySelector('input[name="q3"]:checked')||{}).value||""} - ${q("q3extra")}
+4. Alimentação atual: ${q("q4extra")}
+5. Preferência de dieta: ${q("q5")}
+6. Alergias: ${(document.querySelector('input[name="q6"]:checked')||{}).value||""} - ${q("q6extra")}
+7. Problemas de saúde: ${(document.querySelector('input[name="q7"]:checked')||{}).value||""} - ${q("q7extra")}
+8. Lesões: ${(document.querySelector('input[name="q8"]:checked')||{}).value||""} - ${q("q8extra")}
+9. Sono: ${q("q9extra")}
+10. Fome: ${q("q10")}
+11. Jantar: ${q("q11")}
+12. Consegue pesar alimentos? ${q("q12")}
+13. Suplementos: ${(document.querySelector('input[name="q13"]:checked')||{}).value||""} - ${q("q13extra")}
+14. Peso: ${q("q15")}
+15. Altura: ${q("q16")}
+16. Idade declarada: ${q("q17")}
+
+17. Medidas corporais:
+   Cintura: ${q("q18_cintura")}
+   Quadril: ${q("q18_quadril")}
+   Braço: ${q("q18_braco")}
+   Coxa: ${q("q18_coxa")}
+   Outras: ${q("q18_outras")}
+
+18. Atividade diária: ${(document.querySelector('input[name="q19"]:checked')||{}).value||""}
+
+19. Não gosta de comer: ${q("q20extra")}
+`;
+
+  document.getElementById("result").textContent = respostas;
+
+  document.getElementById("cardPrincipal").style.display = "none";
+
+  document.getElementById("modeloTitulo").style.display = "block";
+  document.getElementById("result").style.display = "block";
+  document.getElementById("sendWhats").style.display = "block";
+  document.getElementById("imgFinal").style.display = "block";
+  document.getElementById("imgFinal2").style.display = "block";
+
+  window.scrollTo({ top: 0, behavior: "smooth" });
+});
+
+document.getElementById("sendWhats").addEventListener("click", () => {
+  const texto = document.getElementById("result").textContent;
+  const encoded = encodeURIComponent(texto);
+  const numero = "5581985902199";
+  window.open(`https://wa.me/${numero}?text=${encoded}`, "_blank");
+});
+
+</script>
+
+</body>
+</html>
